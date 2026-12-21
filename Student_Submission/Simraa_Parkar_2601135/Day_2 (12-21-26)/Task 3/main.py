@@ -98,6 +98,7 @@ def get_students():
 
 # ========================================================================
 
+
 # GET API - READ Operation
 # Fetching a particular student by ID
 @app.get("/students/{student_id}")
@@ -122,3 +123,48 @@ def get_student(student_id: int):
         )
 
     return student
+
+
+# ========================================================================
+
+
+# PUT API - UPDATE Operation
+# Updating a particular student by ID
+
+@app.put("/students/{student_id}")
+def update_student(student_id: int, student: Student):
+
+    connection = get_db_connection()
+    cursor = connection.cursor()
+
+    query = """
+        UPDATE students
+        SET name = %s, email = %s, course = %s
+        WHERE id = %s
+    """
+
+    values = (
+        student.name,
+        student.email,
+        student.course,
+        student_id
+    )
+
+    cursor.execute(query, values)
+
+    connection.commit()
+
+    updated_rows = cursor.rowcount
+
+    cursor.close()
+    connection.close()
+
+    if updated_rows == 0:
+        raise HTTPException(
+            status_code=404,
+            detail="Student not found"
+        )
+
+    return {
+        "message": "Student updated successfully"
+    }
