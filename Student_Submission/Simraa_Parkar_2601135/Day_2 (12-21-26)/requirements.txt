@@ -89,6 +89,7 @@ entrypoints @ file:///C:/Users/dev-admin/buildout/croot/entrypoints_175998038732
 et_xmlfile @ file:///C:/Users/dev-admin/buildout/croot/et_xmlfile_1765237372560/work
 evalidate @ file:///C:/Users/task_178186978066005/croot/evalidate_1781870347660/work
 executing @ file:///C:/Users/dev-admin/buildout/croot/executing_1761985455628/work
+fastapi==0.168.3
 fastjsonschema @ file:///C:/miniconda3/conda-bld/python-fastjsonschema_1763718678445/work
 filelock @ file:///C:/Users/task_178170276768827/croot/filelock_1781703363695/work
 flake8 @ file:///C:/Users/dev-admin/buildout/croot/flake8_1761948565543/work
@@ -188,6 +189,7 @@ multidict @ file:///C:/Users/task_177062916744798/croot/multidict_1770629292150/
 multipledispatch @ file:///C:/Users/dev-admin/buildout/croot/multipledispatch_1760005095817/work
 mypy @ file:///C:/Users/task_177754079969021/croot/mypy-split_1777540942897/work
 mypy_extensions @ file:///C:/Users/task_178040666674677/croot/mypy_extensions_1780406779433/work
+mysql-connector-python==26.10.0
 narwhals @ file:///C:/Users/task_Ahk_fpuEQZ-ql_0/croot/narwhals_1783944194288/work
 navigator-updater @ file:///C:/Users/task_177808248112115/croot/navigator-updater_1778082719105/work
 nbclient @ file:///C:/Users/task_178248392500480/croot/nbclient_1782484540038/work
@@ -204,6 +206,7 @@ numexpr @ file:///C:/Users/task_177627001570101/croot/numexpr_1776270128257/work
 numpy @ file:///C:/Users/task_178034591152523/croot/numpy_and_numpy_base_1780346079294/work/dist/numpy-2.4.6-cp314-cp314-win_amd64.whl#sha256=2e5f4e9b225e7eeb21cf7894a604a93195c863192b831350bf8b2657c147f8af
 numpydoc @ file:///C:/Users/task_176777902963131/croot/numpydoc_1767779210567/work
 openpyxl @ file:///C:/Users/dev-admin/buildout/croot/openpyxl_1759965765142/work
+opentelemetry-api==1.46.2
 packaging==26.0
 panda==0.3.1
 pandas @ file:///C:/Users/task_178007176530389/croot/pandas_1780071914142/work
@@ -333,7 +336,7 @@ spyder-kernels @ file:///C:/Users/task_faYqSRbFT3OSj_0/croot/spyder-kernels_1783
 SQLAlchemy @ file:///C:/Users/task_RVKMk-xiSVWMv_0/croot/sqlalchemy_1783083743831/work
 sqlparse==0.6.0
 stack_data @ file:///C:/Users/dev-admin/buildout/croot/stack_data_1759957300617/work
-starlette @ file:///C:/Users/task_GDrF7WkRQRmRx_0/croot/starlette-recipe_1783948058271/work
+starlette==1.11.2
 statsmodels @ file:///C:/miniconda3/conda-bld/statsmodels_1765533134081/work
 streamlit @ file:///C:/Users/task_178049903553339/croot/streamlit-split_1780499237875/work/streamlit
 superqt @ file:///C:/Users/task_177580830149899/croot/superqt_1775809207946/work
@@ -368,6 +371,7 @@ unearth @ file:///C:/Users/task_J9tIH-ccTGCkh_1/croot/unearth_1783061391835/work
 urllib3 @ file:///C:/Users/task_177853593283653/croot/urllib3_1778536216915/work
 uvicorn @ file:///C:/Users/task_176822556655178/croot/uvicorn-split_1768226501670/work
 watchdog @ file:///C:/Users/dev-admin/buildout/croot/watchdog_1759968437007/work
+watchfiles==1.3.0
 wcwidth @ file:///C:/Users/task_cF4C9s2uTjO5v_1/croot/wcwidth_1783584599834/work
 webencodings @ file:///C:/Users/dev-admin/buildout/croot/webencodings_1761938483125/work
 websocket-client @ file:///C:/Users/dev-admin/buildout/croot/websocket-client_1759957369455/work
