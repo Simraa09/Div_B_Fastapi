@@ -8,7 +8,7 @@ def get_db_connection():
     connection = mysql.connector.connect(
         host="localhost",
         user="root",
-        password="45947",
+        password="MySQL_Password",
         database="FastAPI"
     )
     return connection

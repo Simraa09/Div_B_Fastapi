@@ -9,7 +9,7 @@ def get_db_connection():
     return mysql.connector.connect(
         host="localhost",
         user="root",
-        password="45947",
+        password="MySQL_Password",
         database="FastAPI"
     )
 
