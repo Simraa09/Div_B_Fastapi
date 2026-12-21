@@ -168,3 +168,65 @@ def update_student(student_id: int, student: Student):
     return {
         "message": "Student updated successfully"
     }
+
+
+# ========================================================================
+
+
+# PATCH API - UPDATE Operation
+# Updating a particular student by ID with partial updates
+
+# We need a separate class because we want to allow partial updates, so all fields are optional.
+class StudentUpdate(BaseModel):
+    name: str | None = None
+    email: str | None = None
+    course: str | None = None
+
+@app.patch("/students/{student_id}")
+def patch_student(student_id: int, student: StudentUpdate):
+
+    data = student.model_dump(exclude_unset=True)
+
+    if not data:
+        raise HTTPException(
+            status_code=400,
+            detail="No fields provided for update"
+        )
+
+    allowed_fields = {"name", "email", "course"}
+
+    if not set(data).issubset(allowed_fields):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid fields"
+        )
+
+    connection = get_db_connection()
+    cursor = connection.cursor()
+
+    set_clause = ", ".join(
+        [f"{field} = %s" for field in data]
+    )
+
+    query = f"UPDATE students SET {set_clause} WHERE id = %s"
+
+    values = tuple(data.values()) + (student_id,)
+
+    cursor.execute(query, values)
+
+    connection.commit()
+
+    updated_rows = cursor.rowcount
+
+    cursor.close()
+    connection.close()
+
+    if updated_rows == 0:
+        raise HTTPException(
+            status_code=404,
+            detail="Student not found or no changes made"
+        )
+
+    return {
+        "message": "Student details updated successfully"
+    }
