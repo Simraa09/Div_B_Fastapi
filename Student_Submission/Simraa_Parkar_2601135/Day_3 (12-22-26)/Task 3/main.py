@@ -72,3 +72,20 @@ def create_student(student: Student):
 # ========================================================================
 
 
+# GET API - READ Operation
+# Display all students from the database
+@app.get("/students")
+def get_students():
+
+    students = students_collection.find()
+
+    result = []
+
+    for i in students:
+        result.append(format_student(i))
+
+    return result
+
+
+# ========================================================================
+
