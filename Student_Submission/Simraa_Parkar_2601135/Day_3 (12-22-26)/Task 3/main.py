@@ -1,6 +1,7 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pymongo import MongoClient
 from pydantic import BaseModel
+from bson import ObjectId
 
 app = FastAPI()
 
@@ -85,6 +86,31 @@ def get_students():
         result.append(format_student(i))
 
     return result
+
+
+# ========================================================================
+
+
+# GET API - READ Operation
+# Fetching a particular student by ID
+@app.get("/students/{student_id}")
+def get_student(student_id: str):
+
+    if not ObjectId.is_valid(student_id):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid student ID"
+        )
+
+    student = students_collection.find_one({"_id": ObjectId(student_id)})
+
+    if student is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Student not found"
+        )
+
+    return format_student(student)
 
 
 # ========================================================================
