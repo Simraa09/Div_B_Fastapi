@@ -9,7 +9,7 @@ def get_db_connection():
     return mysql.connector.connect(
         host="localhost",
         user="root",
-        password="45947",
+        password="MySQL_Password",
         database="FastAPI"
     )
 
@@ -31,9 +31,7 @@ def check_database():
             "message": str(error)
         }
 
-
 # ========================================================================
-
 
 # Pydantic model to define student details
 class Student(BaseModel):
@@ -71,9 +69,7 @@ def create_student(student: Student):
         "student_id": student_id
     }
 
-
 # ========================================================================
-
 
 # GET API - READ Operation
 # Display all students from the database
@@ -95,9 +91,7 @@ def get_students():
         "students": students
     }
 
-
 # ========================================================================
-
 
 # GET API - READ Operation
 # Fetching a particular student by ID
@@ -124,9 +118,7 @@ def get_student(student_id: int):
 
     return student
 
-
 # ========================================================================
-
 
 # PUT API - UPDATE Operation
 # Updating a particular student by ID
@@ -169,9 +161,7 @@ def update_student(student_id: int, student: Student):
         "message": "Student updated successfully"
     }
 
-
 # ========================================================================
-
 
 # PATCH API - UPDATE Operation
 # Updating a particular student by ID with partial updates
@@ -221,9 +211,7 @@ def patch_student(student_id: int, student: StudentUpdate):
         "message": "Student details updated successfully"
     }
 
-
 # ========================================================================
-
 
 # DELETE API - DELETE Operation
 # Deleting a particular student by ID
